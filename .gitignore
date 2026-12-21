@@ -1,0 +1,37 @@
+# ---------- 训练 / 推理产物（每台机器重新生成，不进仓库）----------
+YOLOX_outputs/
+pick/outputs/
+
+# ---------- 数据集中间产物（由 pick/training/voc_to_coco.py 生成）----------
+pick/dataset/coco/
+
+# ---------- 3 GB torch 轮子离线缓存（只在本机保留）----------
+wheels/
+
+# ---------- 导出 / 编译产物 ----------
+*.onnx
+*.engine
+*.trt
+*.pkl
+*.npy
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# ---------- 日志 ----------
+*.log
+events.out.tfevents*
+
+# ---------- IDE / 系统 ----------
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini

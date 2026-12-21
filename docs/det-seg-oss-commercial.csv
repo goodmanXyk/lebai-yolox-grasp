@@ -1,0 +1,133 @@
+﻿任务,分组,名称,代码许可,权重许可,商用判定,备注
+检测,YOLO系,YOLOv9（MultimediaTechLab 版）,MIT,MIT,A-可直接商用,作者本人 MIT 再发布；原 WongKinYiu 仓库为 GPL-3.0
+检测,YOLO系,YOLOv7（MultimediaTechLab 版）,MIT,MIT,A-可直接商用,同上；别用原 GPL 仓库
+检测,YOLO系,YOLO-RD（MultimediaTechLab）,MIT,MIT,A-可直接商用,同上仓库内附
+检测,YOLO系,YOLOX,Apache-2.0,Apache-2.0,A-可直接商用,2022 后停更；接口最像 YOLO
+检测,YOLO系,PP-YOLOE+,Apache-2.0,Apache-2.0,A-可直接商用,量化/蒸馏/裁剪工具链最全
+检测,YOLO系,PP-YOLOv2,Apache-2.0,Apache-2.0,A-可直接商用,老但稳定
+检测,YOLO系,PP-PicoDet,Apache-2.0,Apache-2.0,A-可直接商用,超轻量端侧
+检测,YOLO系,DAMO-YOLO,Apache-2.0,Apache-2.0,A-可直接商用,阿里；NAS backbone + RepGFPN
+检测,YOLO系,RTMDet,Apache-2.0,Apache-2.0,A-可直接商用,MMDetection 系；有分割孪生版
+检测,YOLO系,NanoDet-Plus,Apache-2.0,Apache-2.0,A-可直接商用,<1MB；ARM 低算力
+检测,YOLO系,YOLOv1-v4（Darknet）,Public Domain,Public Domain,A-可直接商用,Darknet 为公共领域；LibreYOLO 有移植
+检测,YOLO系,LibreYOLO,MIT,按 checkpoint,A-可直接商用,统一运行时；权重逐个看 HF 卡片
+检测,YOLO系,Gold-YOLO,未声明,未声明,C-需确认,华为 Efficient-Computing 子目录无 LICENSE
+检测,YOLO系,YOLO-NAS,Apache-2.0,非商用专用条款,X-禁止商用,代码宽松但官方权重禁生产
+检测,YOLO系,YOLO-MS,CC BY-NC 4.0,CC BY-NC 4.0,X-禁止商用,明确非商用
+检测,YOLO系,YOLOv6,GPL-3.0,GPL-3.0,X-禁止商用,美团
+检测,YOLO系,YOLOv10,AGPL-3.0,AGPL-3.0,X-禁止商用,THU-MIG
+检测,YOLO系,YOLOv5/v8/YOLO11/YOLO12/YOLO13/YOLO26,AGPL-3.0,AGPL-3.0,X-禁止商用,Ultralytics 全系
+检测,DETR系,DETR,Apache-2.0,Apache-2.0,A-可直接商用,FAIR；慢但干净
+检测,DETR系,Deformable DETR,Apache-2.0,Apache-2.0,A-可直接商用,收敛关键改进
+检测,DETR系,Conditional DETR,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,DETR系,Anchor DETR,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,DETR系,DAB-DETR,Apache-2.0,Apache-2.0,A-可直接商用,IDEA
+检测,DETR系,DN-DETR,Apache-2.0,Apache-2.0,A-可直接商用,IDEA；去噪训练
+检测,DETR系,DINO,Apache-2.0,Apache-2.0,A-可直接商用,IDEA；精度标杆
+检测,DETR系,Co-DETR,MIT,未声明,C-需确认,代码 MIT；权重无明确声明
+检测,DETR系,H-DETR,Apache-2.0,Apache-2.0,A-可直接商用,混合匹配
+检测,DETR系,Stable-DINO,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,DETR系,Align-DETR,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,DETR系,Rank-DETR,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,DETR系,Salience-DETR,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,DETR系,Group DETR,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,DETR系,RT-DETR,Apache-2.0,Apache-2.0,A-可直接商用,百度；实时
+检测,DETR系,RT-DETRv2,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,DETR系,RT-DETRv3,未声明,未声明,C-需确认,WACV2025
+检测,DETR系,RT-DETRv4,未声明,未声明,C-需确认,2025 新；视觉基础模型蒸馏
+检测,DETR系,D-FINE,Apache-2.0,Apache-2.0,A-可直接商用,ICLR2025；同规模优于 YOLO
+检测,DETR系,DEIM,Apache-2.0,Apache-2.0,A-可直接商用,收敛快；小数据友好
+检测,DETR系,DEIMv2,Apache-2.0,Apache-2.0+附加条款,B-需署名或附加条款,内嵌 DINOv3 backbone 受 Meta 条款约束（禁军工/ITAR 等）
+检测,DETR系,RF-DETR,Apache-2.0,Apache-2.0,A-可直接商用,Roboflow；检测与分割同源
+检测,DETR系,LW-DETR,Apache-2.0,Apache-2.0,A-可直接商用,轻量 ViT
+检测,DETR系,OmDet-Turbo,Apache-2.0,Apache-2.0,A-可直接商用,已并入 transformers
+检测,DETR系,OV-DETR,未声明,未声明,C-需确认,开放词表版
+检测,DETR系,DEYOv2 / DEYOv3,未声明,未声明,C-需确认,仓库无明确 LICENSE
+检测,经典CNN,SSD / SSD300 / SSD512,Apache-2.0,Apache-2.0,A-可直接商用,torchvision 为 BSD
+检测,经典CNN,SSD-Lite,Apache-2.0,Apache-2.0,A-可直接商用,端侧
+检测,经典CNN,RetinaNet,Apache-2.0,Apache-2.0,A-可直接商用,Focal Loss；密集小目标
+检测,经典CNN,FCOS,Apache-2.0,Apache-2.0,A-可直接商用,anchor-free 教科书
+检测,经典CNN,CenterNet,MIT,MIT,A-可直接商用,无 NMS
+检测,经典CNN,CornerNet,Apache-2.0,Apache-2.0,A-可直接商用,mmdet 版
+检测,经典CNN,EfficientDet,Apache-2.0,Apache-2.0,A-可直接商用,BiFPN；TFLite 生态
+检测,经典CNN,MobileNet-SSD,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,经典CNN,YOLOF,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,经典CNN,ATSS,Apache-2.0,Apache-2.0,A-可直接商用,强基线
+检测,经典CNN,GFL,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,经典CNN,VFNet,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,经典CNN,TOOD,Apache-2.0,Apache-2.0,A-可直接商用,任务对齐
+检测,经典CNN,DDOD,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,经典CNN,Faster R-CNN,Apache-2.0,Apache-2.0,A-可直接商用,Detectron2/MMDet
+检测,经典CNN,Cascade R-CNN,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,经典CNN,Libra R-CNN,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,经典CNN,Sparse R-CNN,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,经典CNN,DetectoRS,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,经典CNN,TridentNet,Apache-2.0,Apache-2.0,A-可直接商用,
+检测,经典CNN,VITDet,Apache-2.0,Apache-2.0,A-可直接商用,ViT 版 Mask R-CNN
+检测,经典CNN,Swin-T OD,Apache-2.0,Apache-2.0,A-可直接商用,Swin 官方检测仓
+检测,开放词表,Grounding DINO,Apache-2.0,Apache-2.0,A-可直接商用,文本提示检测
+检测,开放词表,MM-Grounding-DINO,Apache-2.0,Apache-2.0,A-可直接商用,MMDetection 版
+检测,开放词表,OWL-ViT / OWLv2,Apache-2.0,Apache-2.0,A-可直接商用,HF 一行调用
+检测,开放词表,GLIP,MIT,MIT,A-可直接商用,微软
+检测,开放词表,Florence-2,MIT,MIT,A-可直接商用,多任务统一
+检测,开放词表,ODISE,NVIDIA Source Code License,非商用,X-禁止商用,开放词表全景分割
+检测,开放词表,YOLO-World,GPL-3.0,GPL-3.0,X-禁止商用,腾讯
+检测,开放词表,YOLOE,AGPL-3.0,AGPL-3.0,X-禁止商用,THU-MIG 2025
+OBB,YOLO系,PP-YOLOE-R,Apache-2.0,Apache-2.0,A-可直接商用,PaddleDetection 旋转框
+OBB,YOLO系,RTMDet-R,Apache-2.0,Apache-2.0,A-可直接商用,MMYOLO/MMRotate
+OBB,两阶段,Oriented R-CNN,Apache-2.0,Apache-2.0,A-可直接商用,MMRotate
+OBB,单阶段,Rotated RetinaNet,Apache-2.0,Apache-2.0,A-可直接商用,MMRotate
+OBB,单阶段,Rotated FCOS,Apache-2.0,Apache-2.0,A-可直接商用,MMRotate
+OBB,两阶段,ReDet,Apache-2.0,Apache-2.0,A-可直接商用,MMRotate
+OBB,两阶段,S2A-Net,Apache-2.0,Apache-2.0,A-可直接商用,MMRotate
+OBB,单阶段,R3Det,Apache-2.0,Apache-2.0,A-可直接商用,MMRotate
+OBB,两阶段,RoI Transformer,Apache-2.0,Apache-2.0,A-可直接商用,MMRotate
+OBB,损失,GWD / KLD / KFIoU,Apache-2.0,-,A-可直接商用,旋转框回归损失
+OBB,标签,CSL 环形平滑标签,Apache-2.0,-,A-可直接商用,角度离散化
+OBB,框架,JDet / JDet-WOOD,Apache-2.0,Apache-2.0,A-可直接商用,含 6 种弱监督 OBB
+OBB,弱监督,H2RBox / H2RBox-v2,未声明,未声明,C-需确认,水平框监督旋转框
+OBB,Transformer,OrientedFormer,未声明,未声明,C-需确认,遥感 OBB
+OBB,Transformer,O2-DETR / AO2-DETR,未声明,未声明,C-需确认,
+OBB,YOLO系,YOLOv8-OBB,AGPL-3.0,AGPL-3.0,X-禁止商用,Ultralytics
+OBB,YOLO系,YOLOv5-OBB,GPL-3.0,GPL-3.0,X-禁止商用,社区分支
+分割,两阶段,Mask R-CNN,Apache-2.0,Apache-2.0,A-可直接商用,Detectron2/MMDet
+分割,两阶段,Cascade Mask R-CNN,Apache-2.0,Apache-2.0,A-可直接商用,
+分割,单阶段,SOLOv2,Apache-2.0,Apache-2.0,A-可直接商用,mmdet
+分割,单阶段,CondInst,Apache-2.0,Apache-2.0,A-可直接商用,
+分割,单阶段,BlendMask,Apache-2.0,Apache-2.0,A-可直接商用,
+分割,两阶段,PointRend,Apache-2.0,Apache-2.0,A-可直接商用,边缘精修
+分割,查询式,QueryInst,Apache-2.0,Apache-2.0,A-可直接商用,
+分割,MaskFormer 系,Mask2Former,MIT,Apache-2.0,A-可直接商用,代码 MIT；HF 权重声明 Apache
+分割,MaskFormer 系,MaskFormer,MIT,Apache-2.0,B-需署名或附加条款,权重按 HF 卡片确认
+分割,MaskFormer 系,OneFormer,MIT,NGC 非商用,C-需确认,官方 NGC 权重限非商用；自训可规避
+分割,YOLO系,RTMDet-Ins,Apache-2.0,Apache-2.0,A-可直接商用,YOLO-seg 的干净替代
+分割,YOLO系,RF-DETR-seg,Apache-2.0,Apache-2.0,A-可直接商用,
+分割,单阶段,YOLACT / YOLACT++,MIT,MIT,A-可直接商用,老但可用
+分割,盒监督,BoxInst / BoxLevelSeg,Apache-2.0,Apache-2.0,A-可直接商用,只标框即可训分割
+分割,单阶段,SparseInst,MIT,MIT,A-可直接商用,实时稀疏
+分割,单阶段,FastInst,MIT,MIT,A-可直接商用,查询式实时
+分割,查询式,Mask-DINO,未声明,未声明,C-需确认,
+分割,分割,D-FINE-seg（社区）,未声明,未声明,C-需确认,非官方扩展
+可提示分割,基础模型,SAM,Apache-2.0,Apache-2.0,A-可直接商用,提示式分割
+可提示分割,基础模型,SAM 2 / SAM 2.1,Apache-2.0,Apache-2.0,A-可直接商用,含视频
+可提示分割,轻量,MobileSAM,Apache-2.0,Apache-2.0,A-可直接商用,
+可提示分割,轻量,EfficientSAM,Apache-2.0,Apache-2.0,A-可直接商用,边缘端
+可提示分割,高精,HQ-SAM（SAM-HQ）,Apache-2.0,Apache-2.0,A-可直接商用,细节更锐
+可提示分割,实时,FastSAM,AGPL-3.0,AGPL-3.0,X-禁止商用,
+可提示分割,轻量,EdgeSAM,S-Lab License 1.0,非商用,X-禁止商用,明确非商用
+可提示分割,基础模型,SAM 3,自定义 SAM License,gated, C-需确认,权重需向 Meta 申请；条款非 OSI
+可提示分割,多粒度,Semantic-SAM,未声明,未声明,C-需确认,仓库无 LICENSE
+可提示分割,多模态,SEEM,GPL-3.0,GPL-3.0,X-禁止商用,
+可提示分割,多模态,X-Decoder,未声明,未声明,C-需确认,
+可提示分割,开放词表,OpenSeeD,未声明,未声明,C-需确认,仓库有 LICENSE 但需核实
+可提示分割,视频,Cutie,MIT,MIT,A-可直接商用,视频对象分割
+可提示分割,视频,DEVA,GPL-3.0,GPL-3.0,X-禁止商用,
+工具链,框架,MMDetection / MMYOLO / MMRotate / MMDeploy,Apache-2.0,-,A-可直接商用,OpenMMLab 全家桶
+工具链,框架,PaddleDetection,Apache-2.0,-,A-可直接商用,注意 PaddleYOLO 是 GPL
+工具链,框架,PaddleYOLO,GPL-3.0,-,X-禁止商用,很容易误判
+工具链,框架,Detectron2,Apache-2.0,-,A-可直接商用,
+工具链,框架,torchvision,BSD-3,-,A-可直接商用,
+工具链,框架,TF Models（官方检测）,Apache-2.0,-,A-可直接商用,
+工具链,框架,LibreYOLO,MIT,按 checkpoint,A-可直接商用,统一 API；权重逐文件核对
+工具链,框架,HuggingFace Transformers,Apache-2.0,-,A-可直接商用,
+工具链,框架,Ultralytics,AGPL-3.0,AGPL-3.0,X-禁止商用,

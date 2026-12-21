@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>多类别实时识别</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #10141a; color: #d8dee9; min-height: 100vh;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 14px;
+    padding: 20px 24px 28px;
+  }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  header h1 { font-size: 17px; font-weight: 600; }
+  header .sub { color: #5f6b7a; font-size: 12px; }
+  header .spacer { flex: 1; }
+  .status {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 14px; border-radius: 999px; font-size: 13px;
+    background: #171d25; border: 1px solid #232b36; color: #8b98a5;
+  }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; background: #5f6b7a; }
+  .status.ok { border-color: #1f4728; color: #56d364; }
+  .status.ok .dot { background: #3fb950; box-shadow: 0 0 8px #3fb950; }
+  .status.bad { border-color: #4d1f1f; color: #f85149; }
+  .status.bad .dot { background: #f85149; box-shadow: 0 0 8px #f85149; }
+
+  .monitors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1100px) { .monitors { grid-template-columns: 1fr; } }
+  .panel { background: #151b23; border: 1px solid #232b36; border-radius: 10px; overflow: hidden; }
+  .panel-head {
+    display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+    border-bottom: 1px solid #232b36; font-size: 12px; letter-spacing: .8px;
+    color: #5f6b7a; text-transform: uppercase;
+  }
+  .panel-head .tag {
+    margin-left: auto; font-size: 11px; letter-spacing: 0; text-transform: none;
+    color: #7aa2f7; background: #172234; border: 1px solid #1f3557;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .screen {
+    position: relative; background: #000; aspect-ratio: 16 / 9;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .screen img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* 当前目标 */
+  .target-card {
+    margin-top: 16px; background: #151b23; border: 1px solid #232b36;
+    border-radius: 10px; padding: 16px 18px;
+  }
+  .target-card.locked { border-color: #5a2222; background: #1c1517; }
+  .target-card .label { font-size: 12px; color: #5f6b7a; letter-spacing: .8px; margin-bottom: 10px; }
+  .target-card .name { font-size: 24px; font-weight: 600; color: #f85149; font-family: Consolas, monospace; }
+  .target-card .none { color: #5f6b7a; font-size: 15px; }
+  .target-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: #232b36; margin-top: 14px; border-radius: 8px; overflow: hidden; }
+  @media (max-width: 1100px) { .target-stats { grid-template-columns: repeat(3, 1fr); } }
+  .cell { background: #151b23; padding: 9px 12px; }
+  .cell .k { color: #5f6b7a; font-size: 11px; margin-bottom: 4px; }
+  .cell .v { font-family: Consolas, monospace; font-size: 14px; }
+
+  /* 候选列表 */
+  .list { margin-top: 16px; background: #151b23; border: 1px solid #232b36; border-radius: 10px; overflow: hidden; }
+  .list table { width: 100%; border-collapse: collapse; }
+  .list th, .list td { padding: 9px 12px; text-align: left; font-size: 13px; border-bottom: 1px solid #1d242e; }
+  .list th { color: #5f6b7a; font-weight: 400; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; }
+  .list td { font-family: Consolas, monospace; }
+  .list tr:last-child td { border-bottom: none; }
+  .list tr.is-target td { background: #1c1517; color: #ff8b8b; }
+  .list .empty { padding: 18px; color: #5f6b7a; text-align: center; }
+
+  button {
+    padding: 8px 18px; font-size: 13px; cursor: pointer; color: #c9d1d9;
+    background: #21262d; border: 1px solid #30363d; border-radius: 7px;
+  }
+  button:hover { background: #30363d; }
+  button.primary { background: #1f6feb; border-color: #388bfd; color: #fff; }
+  button.primary:hover { background: #388bfd; }
+  button.reset { background: #b62324; border-color: #da3633; color: #fff; font-weight: 600; }
+  button.reset:hover { background: #da3633; }
+  button.reset:disabled { background: #2a333d; border-color: #2a333d; color: #5f6b7a; }
+  button:disabled { background: #1a1f26; border-color: #21262d; color: #4a5560; cursor: not-allowed; }
+
+  /* 抓取状态 */
+  .grasp-card {
+    margin-top: 16px; background: #151b23; border: 1px solid #232b36;
+    border-radius: 10px; padding: 14px 18px;
+  }
+  .grasp-card.running { border-color: #5a4522; background: #1c1a15; }
+  .grasp-head { display: flex; align-items: center; gap: 12px; }
+  .grasp-title { font-size: 13px; color: #8b98a5; }
+  .grasp-mode { font-size: 12px; color: #5f6b7a; }
+  .grasp-state {
+    font-family: Consolas, monospace; font-size: 15px; font-weight: 600; color: #d29922;
+    background: #172234; border: 1px solid #1f3557; padding: 3px 12px; border-radius: 6px;
+  }
+  .grasp-head .spacer { flex: 1; }
+  .grasp-msg { margin-top: 10px; color: #8b98a5; font-family: Consolas, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>多类别实时识别</h1>
+  <span class="sub">mouse / plug / screwdriver / remote</span>
+  <div class="spacer"></div>
+  <button class="reset" onclick="resetRobot()">复位（解急停 + 回初始点）</button>
+  <button onclick="post('/home')">回初始点</button>
+  <button onclick="post('/claw/open')">打开夹爪</button>
+  <button onclick="unlock()">解除锁定</button>
+  <span class="status" id="status"><span class="dot"></span><span id="statusText">等待识别</span></span>
+</header>
+
+<div class="monitors">
+  <div class="panel">
+    <div class="panel-head">实时画面<span class="tag">/video</span></div>
+    <div class="screen"><img id="video" src="/video" alt="实时画面"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head">识别结果<span class="tag" id="countTag">—</span></div>
+    <div class="screen"><img id="preview" src="" alt="识别结果"></div>
+  </div>
+</div>
+
+<div class="target-card" id="targetCard">
+  <div class="label">当前抓取目标</div>
+  <div id="targetName" class="none">还没有锁定目标</div>
+  <div class="target-stats" id="targetStats" style="display:none">
+    <div class="cell"><div class="k">置信度</div><div class="v" id="tScore">—</div></div>
+    <div class="cell"><div class="k">长边角度 yaw</div><div class="v" id="tYaw">—</div></div>
+    <div class="cell"><div class="k">长/短边 px</div><div class="v" id="tSize">—</div></div>
+    <div class="cell"><div class="k">深度</div><div class="v" id="tDepth">—</div></div>
+    <div class="cell"><div class="k">相机系 X</div><div class="v" id="tX">—</div></div>
+    <div class="cell"><div class="k">相机系 Y</div><div class="v" id="tY">—</div></div>
+  </div>
+</div>
+
+<div class="list">
+  <table>
+    <thead>
+      <tr><th>类别</th><th>置信度</th><th>中心像素</th><th>yaw</th><th>长/短边</th><th>深度 mm</th><th>基座系 X/Y</th></tr>
+    </thead>
+    <tbody id="listBody">
+      <tr><td colspan="7" class="empty">等待识别…</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 抓取状态 -->
+<div class="grasp-card" id="graspCard">
+  <div class="grasp-head">
+    <span class="grasp-title">抓取状态机</span>
+    <span class="grasp-mode" id="graspMode">已关闭</span>
+    <span class="grasp-state" id="graspState">IDLE</span>
+    <div class="spacer"></div>
+    <button id="graspStartBtn" onclick="graspStart()">开启自动抓取</button>
+    <button id="graspStopBtn" onclick="graspStop()">停止</button>
+  </div>
+  <div class="grasp-msg" id="graspMsg">等待开始</div>
+</div>
+
+<script>
+  const empty = '—';
+
+  function setText(id, value) { document.getElementById(id).textContent = value; }
+
+  async function unlock() {
+    try { await fetch('/unlock', { method: 'POST' }); } catch (e) { console.error(e); }
+  }
+
+  async function post(url) {
+    try { await fetch(url, { method: 'POST' }); } catch (e) { console.error(e); }
+  }
+
+  // 复位：重新上电使能 + 回初始点 + 张开夹爪（急停/卡住后用它恢复）
+  async function resetRobot() {
+    const buttons = document.querySelectorAll('header button');
+    buttons.forEach(b => b.disabled = true);
+    document.getElementById('statusText').textContent = '正在复位…';
+    document.getElementById('status').className = 'status';
+    try {
+      const response = await fetch('/reset_robot', { method: 'POST' });
+      const data = await response.json();
+      if (data.ok) {
+        document.getElementById('statusText').textContent = '复位完成';
+        document.getElementById('status').className = 'status ok';
+      } else {
+        document.getElementById('statusText').textContent = '复位失败，看服务端日志';
+        document.getElementById('status').className = 'status bad';
+      }
+    } catch (error) {
+      document.getElementById('statusText').textContent = '复位请求失败';
+      document.getElementById('status').className = 'status bad';
+    } finally {
+      buttons.forEach(b => b.disabled = false);
+    }
+  }
+
+  async function graspStart() {
+    try { await fetch('/grasp/start', { method: 'POST' }); } catch (e) { console.error(e); }
+  }
+
+  async function graspStop() {
+    try { await fetch('/grasp/stop', { method: 'POST' }); } catch (e) { console.error(e); }
+  }
+
+  // 抓取状态卡片
+  function renderGrasp(g) {
+    if (!g) return;
+    const card = document.getElementById('graspCard');
+    card.className = g.auto_grasp ? 'grasp-card running' : 'grasp-card';
+    document.getElementById('graspMode').textContent =
+      (g.auto_grasp ? '自动抓取中' : '已关闭') + (g.dry_run ? '（演练模式）' : '');
+    document.getElementById('graspState').textContent = g.state;
+    let msg = g.message;
+    if (g.target_class) msg += '   目标: ' + g.target_class;
+    if (g.target_xy_mm) msg += '   位置: (' + g.target_xy_mm[0] + ', ' + g.target_xy_mm[1] + ') mm';
+    msg += '   已完成 ' + g.cycle_count + ' 次';
+    document.getElementById('graspMsg').textContent = msg;
+    document.getElementById('graspStartBtn').disabled = g.auto_grasp;
+    document.getElementById('graspStopBtn').disabled = !g.auto_grasp;
+  }
+
+  async function poll() {
+    try {
+      const response = await fetch('/targets', { cache: 'no-store' });
+      const data = await response.json();
+
+      if (data.image) {
+        document.getElementById('preview').src = 'data:image/jpeg;base64,' + data.image;
+      }
+      renderGrasp(data.grasp);
+
+      const status = document.getElementById('status');
+      if (data.locked_class) {
+        status.className = 'status ok';
+        setText('statusText', '已锁定 ' + data.locked_class);
+      } else if (data.count > 0) {
+        status.className = 'status';
+        setText('statusText', '确认中…');
+      } else {
+        status.className = 'status bad';
+        setText('statusText', '画面里没有目标');
+      }
+      setText('countTag', data.count + ' 个物体');
+
+      // 当前目标卡片
+      const card = document.getElementById('targetCard');
+      const nameEl = document.getElementById('targetName');
+      const stats = document.getElementById('targetStats');
+      if (data.target) {
+        card.className = 'target-card locked';
+        nameEl.className = 'name';
+        nameEl.textContent = data.target.class_name;
+        stats.style.display = 'grid';
+        setText('tScore', (data.target.score * 100).toFixed(1) + '%');
+        setText('tYaw', data.target.yaw_deg.toFixed(1) + '°');        setText('tSize', data.target.long_side_px.toFixed(0) + ' / ' + data.target.short_side_px.toFixed(0));
+        setText('tDepth', data.target.depth_mm.toFixed(1));
+        setText('tX', data.target.tvec_mm[0].toFixed(1));
+        setText('tY', data.target.tvec_mm[1].toFixed(1));
+      } else {
+        card.className = 'target-card';
+        nameEl.className = 'none';
+        nameEl.textContent = data.locked_class ? ('目标 ' + data.locked_class + ' 暂时不在画面里') : '还没有锁定目标';
+        stats.style.display = 'none';
+      }
+
+      // 候选列表
+      const body = document.getElementById('listBody');
+      if (!data.objects || data.objects.length === 0) {
+        body.innerHTML = '<tr><td colspan="7" class="empty">画面里没有识别到物体</td></tr>';
+      } else {
+        const targetKey = data.target
+          ? (data.target.class_name + data.target.center_px[0].toFixed(0) + data.target.center_px[1].toFixed(0))
+          : '';
+        body.innerHTML = data.objects.map(o => {
+          const key = o.class_name + o.center_px[0].toFixed(0) + o.center_px[1].toFixed(0);
+          const cls = key === targetKey ? ' class="is-target"' : '';
+          return '<tr' + cls + '>' +
+            '<td>' + o.class_name + '</td>' +
+            '<td>' + (o.score * 100).toFixed(1) + '%</td>' +
+            '<td>' + o.center_px[0].toFixed(0) + ', ' + o.center_px[1].toFixed(0) + '</td>' +
+            '<td>' + o.yaw_deg.toFixed(1) + '°' + (o.yaw_spread !== undefined ? ' <span style="color:#5f6b7a">±' + o.yaw_spread.toFixed(1) + '</span>' : '') + '</td>' +
+            '<td>' + o.long_side_px.toFixed(0) + ' / ' + o.short_side_px.toFixed(0) + '</td>' +
+            '<td>' + o.depth_mm.toFixed(1) + '</td>' +
+            '<td>' + o.tvec_mm[0].toFixed(1) + ' / ' + o.tvec_mm[1].toFixed(1) + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+    } catch (error) {
+      document.getElementById('status').className = 'status bad';
+      setText('statusText', '请求失败');
+    }
+  }
+
+  setInterval(poll, 250);
+  poll();
+</script>
+</body>
+</html>

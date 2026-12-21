@@ -1,0 +1,37 @@
+# 乐白 YOLOX 抓取流水线 —— Python 依赖
+# 实测环境: Windows 11 + Python 3.12 + conda env "yolox"
+#
+# 安装（在本仓库根目录）:
+#   pip install -r pick/requirements.txt
+#   pip install -e yolox --no-deps --no-build-isolation     # YOLOX 本体（本仓库自带源码）
+#
+# 注意: torch / torchvision 不写在这里 —— Windows 上必须用 PyTorch 官方 CUDA 轮子，
+#       装法见 docs/02-install.md，别用 pip install torch（会装成 CPU 版）。
+
+# 相机
+pyrealsense2==2.59.2.11152
+
+# 图像处理（检测后处理、深度、绘制）。pick 不直接用 aruco/charuco，
+# 普通 opencv-python 也能跑；这里沿用实测环境装的 contrib 版（是超集）
+opencv-contrib-python==5.1.0.95
+numpy==2.5.5
+
+# 机器人（乐白 LM3-L1 / LMG90）
+lebai-sdk==0.3.14
+nest-asyncio==1.6.0
+
+# 识别服务（Flask，含调试页面 + MJPEG 推流）
+flask==3.1.3
+
+# YOLOX 训练/推理依赖（与 YOLOX 官方 requirements 一致，不含 torch）
+loguru
+tqdm
+thop
+tabulate
+psutil
+pycocotools
+onnx
+onnxruntime
+tensorboard
+
+# 标注工具（可选，labelImg 需要单独装：pip install labelImg）

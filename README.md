@@ -2,13 +2,12 @@
 
 一个仓库装两件事：
 
-1. **YOLOX 完整部署**（Windows + NVIDIA GPU）——源码就在 `yolox/`，**可以从内网 GitLab 直接
-   clone / `pip install -e`，不用再去 GitHub 拉**；预训练权重也随仓库提供。
+1. **YOLOX 完整部署**（Windows + NVIDIA GPU）——源码就在 `yolox/`，可从本 GitHub 仓库克隆并执行 `pip install -e`；预训练权重也随仓库提供。
 2. **乐白机械臂 + RealSense D435 的 YOLOX 抓取流水线**（`pick/`）——4 类物体
    （mouse / plug / screwdriver / remote）实时检测 + 掩码分割几何 + 状态机自动抓放。
 
 > 手眼标定（相机在基座系下的位姿）在另一个仓库：
-> [lebai_calibrate/eye2hand](http://gitlab.fai.xin/robot-dev/CZ_zhanting/lebai_calibrate/eye2hand)。
+> [lebai_calibrate/eye2hand](https://github.com/goodmanXyk/lebai-eye-to-hand-calibration)。
 > 本仓库的抓取代码里已经内置了那次的标定结果。
 
 ---
@@ -80,7 +79,7 @@ python pick\app\detect_service.py
 | 文档 | 讲什么 |
 |---|---|
 | [docs/01-gpu-and-torch.md](docs/01-gpu-and-torch.md) | 选 torch 版本：GPU 算力决定下限、驱动决定上限、Windows 的坑 |
-| [docs/02-install.md](docs/02-install.md) | 创建环境、装 torch、**从内网 GitLab 安装**、一键脚本、离线 wheel |
+| [docs/02-install.md](docs/02-install.md) | 创建环境、装 torch、从 GitHub 安装、一键脚本、离线 wheel |
 | [docs/03-verify-and-inference.md](docs/03-verify-and-inference.md) | 环境体检、单图推理、摄像头 |
 | [docs/04-train-custom-dataset.md](docs/04-train-custom-dataset.md) | 数据格式、训练参数、四类物体实战、半自动标注、评估 |
 | [docs/05-export-onnx.md](docs/05-export-onnx.md) | 导出 ONNX 并验证 |

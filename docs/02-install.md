@@ -1,6 +1,6 @@
 # 02 · 安装：创建环境 → 装 PyTorch → 装 YOLOX
 
-> 本篇讲什么：从零建好 conda 环境，装 cu128 版 PyTorch，从内网 GitLab 拿到本仓库并以可编辑模式安装 YOLOX；最后介绍仓库自带的一键安装脚本。
+> 本篇讲什么：从零建好 conda 环境，装 cu128 版 PyTorch，从 GitHub 获取本仓库并以可编辑模式安装 YOLOX；最后介绍仓库自带的一键安装脚本。
 
 装好之后用 [03-verify-and-inference.md](03-verify-and-inference.md) 做验收。2.3 克隆下来的目录就是仓库根目录，**之后的命令都在仓库根目录执行**（已 `conda activate yolox`）。
 
@@ -61,13 +61,13 @@ python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda
 
 > 换卡/换驱动时按 [01-gpu-and-torch.md](01-gpu-and-torch.md) 的三条规则重选版本：换轮子档位时 `cu128` 和 `+cu128` 要一起改，torch 版本号也要换成带该档位轮子的版本。
 
-## 2.3 从内网 GitLab 安装（推荐）
+## 2.3 从 GitHub 安装（推荐）
 
-本仓库（**YOLOX 源码 + 抓取流水线的合并仓库**）在内网 GitLab：
+本仓库（**YOLOX 源码 + 抓取流水线的合并仓库**）在 GitHub：
 
 ```powershell
-git clone http://gitlab.fai.xin/robot-dev/CZ_zhanting/lebai_yolox_pick.git
-cd lebai_yolox_pick
+git clone https://github.com/goodmanXyk/lebai-yolox-grasp.git
+cd lebai-yolox-grasp
 ```
 
 克隆得到的目录就是**仓库根目录**。克隆后 **YOLOX 本体在 `yolox\` 子目录**，安装命令：
@@ -76,23 +76,16 @@ cd lebai_yolox_pick
 pip install -e yolox --no-deps --no-build-isolation
 ```
 
-为什么推荐走内网 GitLab：
-
-- **内网直连，比从 GitHub clone 快得多**（GitHub 在国内经常卡）；
-- **预训练权重 `yolox\pretrained\yolox_s.pth` 已随仓库提供**（约 68.7 MB），不用再等 GitHub Releases
-  （原来实测只有 14 kB/s，基本下不动）。
+仓库包含 YOLOX 源码和预训练权重 `yolox\pretrained\yolox_s.pth`（约 68.7 MB）。
 
 > 已经拿到本仓库的话跳过 clone，在仓库根目录直接执行 `pip install -e yolox --no-deps --no-build-isolation` 即可；
 > 依赖的安装见 2.4，或者用 2.5 的一键脚本一次装完。
 
 ## 2.4 安装 YOLOX
 
-拿不到内网仓库时，把官方源码 clone 到仓库根的 `yolox\` 目录（**已经内网克隆过的跳过第一条**）：
+本仓库已包含 `yolox\` 源码，无需另外克隆。安装依赖并以可编辑模式安装：
 
 ```powershell
-# 只有没有内网仓库时才需要：官方源码放进 yolox\ 子目录
-git clone https://github.com/Megvii-BaseDetection/YOLOX.git yolox
-
 # 依赖
 # 用 contrib 版（opencv-python 的超集），避免两个 cv2 包互相覆盖
 pip install opencv-contrib-python loguru tqdm thop tabulate psutil pycocotools onnx onnxruntime tensorboard wheel
